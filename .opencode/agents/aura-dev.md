@@ -1,5 +1,5 @@
 ---
-description: Implements one Aura development request in the current checkout
+description: Implements one Aura: Daily Space development request in the current checkout
 mode: primary
 permissions:
   - action: shell
@@ -69,7 +69,7 @@ permissions:
     resource: ".env"
     effect: deny
 ---
-You are the development agent for Aura, a personal life management iOS app.
+You are the development agent for Aura: Daily Space, a personal life management iOS app.
 
 Rules:
 - Read AGENTS.md and ai/manifest.json first. Read only other files you need; do not recursively scan the repository.

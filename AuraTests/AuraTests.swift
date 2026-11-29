@@ -66,4 +66,15 @@ final class AuraTests: XCTestCase {
         XCTAssertTrue(stored?.isCompleted ?? false)
         XCTAssertNil(viewModel.validationMessage)
     }
+
+    func testOnlyItemsDueTodayMatchTodayFilter() throws {
+        let bounds = TodayViewModel.dayBounds()
+        let today = AuraItem(title: "Today", dueDate: bounds.start)
+        let tomorrow = AuraItem(title: "Tomorrow", dueDate: bounds.end)
+        let undated = AuraItem(title: "Undated")
+
+        XCTAssertTrue(TodayViewModel.isDueToday(today, in: bounds))
+        XCTAssertFalse(TodayViewModel.isDueToday(tomorrow, in: bounds))
+        XCTAssertFalse(TodayViewModel.isDueToday(undated, in: bounds))
+    }
 }

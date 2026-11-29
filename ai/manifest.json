@@ -1,7 +1,8 @@
 {
   "schema": 1,
   "project": "Aura",
-  "customerName": "Aura",
+  "customerName": "Aura: Daily Space",
+  "displayName": "Aura",
   "entryPoint": "AGENTS.md",
   "index": "ai/manifest.json",
   "commands": {
@@ -36,7 +37,10 @@
     "todayViewModel": "Aura/Features/Today/TodayViewModel.swift",
     "models": "Aura/Models/AuraItem.swift",
     "designSystem": "Aura/DesignSystem/EditorialStyle.swift",
-    "tests": "AuraTests/AuraTests.swift"
+    "tests": "AuraTests/AuraTests.swift",
+    "ciWorkflow": ".github/workflows/ios.yml",
+    "xcodeCloudScripts": "ci_scripts",
+    "releaseDocs": "README.md#xcode-cloud-and-testflight"
   },
   "agentConfig": {
     "entryPoint": "AGENTS.md",

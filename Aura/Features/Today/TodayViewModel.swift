@@ -21,6 +21,11 @@ final class TodayViewModel {
         return (start, end)
     }
 
+    static func isDueToday(_ item: AuraItem, in bounds: (start: Date, end: Date)) -> Bool {
+        guard let dueDate = item.dueDate else { return false }
+        return dueDate >= bounds.start && dueDate < bounds.end
+    }
+
     @discardableResult
     func addItem(modelContext: ModelContext) -> Bool {
         let title = draftTitle.trimmingCharacters(in: .whitespacesAndNewlines)

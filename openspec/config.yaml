@@ -1,7 +1,7 @@
 schema: spec-driven
 
 context: |
-  Aura is a personal life management app for iOS.
+  Aura: Daily Space is a personal life management app for iOS.
   Stack: SwiftUI, SwiftData, iOS 17+, Xcode project with shared scheme.
   Architecture: MVVM with @Observable ViewModels; Views observe and delegate.
   Co-locate View + ViewModel under Aura/Features/<Feature>.

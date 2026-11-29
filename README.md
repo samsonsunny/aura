@@ -1,6 +1,6 @@
-# Aura
+# Aura: Daily Space
 
-Aura is a personal life management app for iOS. The first workflow is Today: see what is due, capture a new item inline, and mark items complete. The repository is preconfigured for OpenSpec, Ralph, and OpenCode development workflows.
+Aura: Daily Space is a personal life management app for iOS. The App Store product name is `Aura: Daily Space`; the on-device display name is `Aura`. The first workflow is Today: see what is due, capture a new item inline, and mark items complete. The repository is preconfigured for OpenSpec, Ralph, and OpenCode development workflows. The internal target, scheme, and repository name remain `Aura`; the bundle ID remains `com.samson.aura`.
 
 ## Product
 
@@ -76,21 +76,48 @@ For launchd, load `scripts/com.aura.email-agent.plist` after editing its absolut
 
 `.github/workflows/ios.yml` builds and tests on pushes and pull requests to `main`. It does not mutate versioning or push changes.
 
-## Release
+## Xcode Cloud and TestFlight
 
-Release uses Xcode Cloud scripts in `ci_scripts`:
+Xcode Cloud workflows are configured in Xcode or App Store Connect, not in this repository. The repository provides the shared `Aura` scheme, bundle ID `com.samson.aura`, and `ci_scripts` hooks. `ci_post_clone.sh` is a no-op.
 
-1. Create an Xcode Cloud workflow named `CI` with an archive action and a schedule.
-2. Set the product bundle identifier to your App Store Connect bundle ID (default: `com.samson.aura`).
-3. Set the development team in the Xcode project target signing settings.
-4. Add secret environment variables to the workflow: `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_API_KEY_BASE64` (single-line base64 of the `.p8` key).
-5. `ci_post_clone.sh` is a no-op. `ci_post_xcodebuild.sh` submits the archived build after a successful scheduled archive.
+### Recommended workflows
 
-`MARKETING_VERSION` uses `YY.M.DD`. Any SwiftData schema change requires a higher `CURRENT_PROJECT_VERSION`.
+| Workflow | Trigger | Actions | Distribution |
+|---|---|---|---|
+| `Aura CI` | Branch changes and pull requests to `main` | Build, Test | None |
+| `Aura TestFlight` | Manual start and a weekly schedule on `main` | Test, Archive | TestFlight Internal Testing |
+
+Configure `Aura TestFlight` as follows:
+
+1. In Xcode, open Report Navigator > Cloud > Get Started, select product `Aura Daily Space`, and connect `samsonsunny/aura`.
+2. Confirm the app record is named `Aura: Daily Space`, the on-device display name is `Aura`, and the bundle ID is `com.samson.aura`, then set the development team in the app target signing settings.
+3. In App Store Connect, create an internal TestFlight tester group.
+4. Set the workflow environment to a current release Xcode version. Use Clean only if you later add external TestFlight distribution.
+5. Add a Test action for scheme `Aura` with `AuraTests` required to pass.
+6. Add an Archive action for scheme `Aura` on iOS with Deployment Preparation set to `TestFlight (Internal Testing Only)`.
+7. Add a TestFlight Internal Testing post-action using the `Archive - iOS` artifact and the internal tester group. Leave automatic tester notification off until the build is reviewed.
+8. Start the workflow manually, confirm the build appears in App Store Connect > TestFlight, and install it on a tester device.
+
+For external testing later, change Deployment Preparation to `TestFlight and App Store`, enable Clean, select an external tester group, and complete beta app review.
+
+Do not name the TestFlight workflow `CI`: `ci_scripts/ci_post_xcodebuild.sh` matches that name and submits successful scheduled archives to App Store review.
+
+### App Store submission hook
+
+The separate scheduled `CI` workflow still supports App Store submission. Add these secret environment variables to that workflow only:
+
+- `ASC_KEY_ID`
+- `ASC_ISSUER_ID`
+- `ASC_API_KEY_BASE64` (single-line base64 of the `.p8` key)
+
+The key needs App Manager access. Never commit it or `.env` to this repository; rotate it if exposed.
+
+`MARKETING_VERSION` uses `YY.M.DD`. Bump it before a release or TestFlight build. Any SwiftData schema change requires a higher `CURRENT_PROJECT_VERSION`.
 
 ## Configuration to Finalize
 
-- Confirm or replace `com.samson.aura` in the app target and release scripts.
+- Confirm the App Store product name `Aura: Daily Space`, on-device display name `Aura`, and bundle ID `com.samson.aura` in the app target, App Store Connect app record, and release scripts.
 - Set your Apple development team for distribution signing.
+- Create the internal TestFlight tester group and select it in the `Aura TestFlight` post-action.
 - Replace the placeholder `AppIcon.png` with the final app icon.
 - Add CloudKit sync in a later change if cross-device data is needed.

@@ -15,7 +15,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "96310AA3C750B48DC52B7F72"
-               BuildableName = "Aura.app"
+               BuildableName = "Aura Daily Space.app"
                BlueprintName = "Aura"
                ReferencedContainer = "container:Aura.xcodeproj">
             </BuildableReference>
@@ -31,7 +31,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "96310AA3C750B48DC52B7F72"
-            BuildableName = "Aura.app"
+            BuildableName = "Aura Daily Space.app"
             BlueprintName = "Aura"
             ReferencedContainer = "container:Aura.xcodeproj">
          </BuildableReference>
@@ -64,7 +64,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "96310AA3C750B48DC52B7F72"
-            BuildableName = "Aura.app"
+            BuildableName = "Aura Daily Space.app"
             BlueprintName = "Aura"
             ReferencedContainer = "container:Aura.xcodeproj">
          </BuildableReference>
@@ -81,7 +81,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "96310AA3C750B48DC52B7F72"
-            BuildableName = "Aura.app"
+            BuildableName = "Aura Daily Space.app"
             BlueprintName = "Aura"
             ReferencedContainer = "container:Aura.xcodeproj">
          </BuildableReference>

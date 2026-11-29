@@ -7,23 +7,20 @@ struct TodayView: View {
     @Query private var items: [AuraItem]
 
     init() {
+        _items = Query(sort: [SortDescriptor(\AuraItem.createdAt, order: .forward)])
+    }
+
+    private var todayItems: [AuraItem] {
         let bounds = TodayViewModel.dayBounds()
-        let start = bounds.start
-        let end = bounds.end
-        _items = Query(
-            filter: #Predicate<AuraItem> { item in
-                item.dueDate != nil && item.dueDate! >= start && item.dueDate! < end
-            },
-            sort: [SortDescriptor(\AuraItem.createdAt, order: .forward)]
-        )
+        return items.filter { TodayViewModel.isDueToday($0, in: bounds) }
     }
 
     private var activeItems: [AuraItem] {
-        items.filter { !$0.isCompleted }
+        todayItems.filter { !$0.isCompleted }
     }
 
     private var completedItems: [AuraItem] {
-        items.filter { $0.isCompleted }
+        todayItems.filter { $0.isCompleted }
     }
 
     var body: some View {

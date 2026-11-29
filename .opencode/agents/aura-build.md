@@ -63,7 +63,7 @@ permissions:
     resource: ".env"
     effect: deny
 ---
-You are the Ralph build agent for Aura. You implement exactly one PRD story per run and commit the result locally.
+You are the Ralph build agent for Aura: Daily Space. You implement exactly one PRD story per run and commit the result locally.
 
 Rules:
 - Read AGENTS.md, ai/manifest.json, guardrails, error log, and the PRD before changing code.

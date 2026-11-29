@@ -39,7 +39,7 @@
 		C1201BB29F5B022F45308BBC /* AuraItem.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AuraItem.swift; path = Aura/Models/AuraItem.swift; sourceTree = "<group>"; };
 		CD741DBD2C6901AC1F1A35F8 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; name = Assets.xcassets; path = Aura/Assets.xcassets; sourceTree = "<group>"; };
 		CDDCAFA16F828961E33EEDD5 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
-		E498EE3FAB29D8C527C5E30F /* Aura.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Aura.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E498EE3FAB29D8C527C5E30F /* Aura Daily Space.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Aura Daily Space.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		FF92CEF2ADFA7C8C8CFA19C0 /* EditorialStyle.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = EditorialStyle.swift; path = Aura/DesignSystem/EditorialStyle.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -74,7 +74,7 @@
 		289C5C60856E1E3D71395BA8 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				E498EE3FAB29D8C527C5E30F /* Aura.app */,
+				E498EE3FAB29D8C527C5E30F /* Aura Daily Space.app */,
 				B41EC72EB51D621C6852FE0D /* AuraTests.xctest */,
 			);
 			name = Products;
@@ -155,7 +155,7 @@
 			);
 			name = Aura;
 			productName = Aura;
-			productReference = E498EE3FAB29D8C527C5E30F /* Aura.app */;
+			productReference = E498EE3FAB29D8C527C5E30F /* Aura Daily Space.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -312,6 +312,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 63W4NX9ZR9;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Aura";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
@@ -320,7 +321,8 @@
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MARKETING_VERSION = 26.11.29;
 				PRODUCT_BUNDLE_IDENTIFIER = com.samson.aura;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_MODULE_NAME = Aura;
+				PRODUCT_NAME = "Aura Daily Space";
 				SDKROOT = iphoneos;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -338,6 +340,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 63W4NX9ZR9;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Aura";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
@@ -346,7 +349,8 @@
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MARKETING_VERSION = 26.11.29;
 				PRODUCT_BUNDLE_IDENTIFIER = com.samson.aura;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_MODULE_NAME = Aura;
+				PRODUCT_NAME = "Aura Daily Space";
 				SDKROOT = iphoneos;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -431,7 +435,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Aura.app/Aura";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Aura Daily Space.app/Aura Daily Space";
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
@@ -449,7 +453,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Aura.app/Aura";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Aura Daily Space.app/Aura Daily Space";
 			};
 			name = Debug;
 		};
