@@ -345,6 +345,31 @@ def graph_request(
     return json.loads(raw) if raw else {}
 
 
+def graph_folder_id(cfg: Config) -> str:
+    mailbox = cfg.mailbox.strip()
+    if not mailbox or mailbox.lower() == "inbox":
+        return "Inbox"
+    result = graph_request(cfg, "GET", "/me/mailFolders?$select=id,displayName&$top=100")
+    pending = list(result.get("value", []))
+    visited: set[str] = set()
+    while pending:
+        folder = pending.pop(0)
+        folder_id = str(folder.get("id", ""))
+        if not folder_id or folder_id in visited:
+            continue
+        visited.add(folder_id)
+        if str(folder.get("displayName", "")).casefold() == mailbox.casefold():
+            return folder_id
+        folder_path = urllib.parse.quote(folder_id, safe="")
+        children = graph_request(
+            cfg,
+            "GET",
+            f"/me/mailFolders/{folder_path}/childFolders?$select=id,displayName&$top=100",
+        )
+        pending.extend(children.get("value", []))
+    raise RuntimeError(f"Graph folder {mailbox!r} not found")
+
+
 def fetch_graph_instructions(cfg: Config) -> list[Instruction]:
     query = urllib.parse.urlencode(
         {
@@ -353,7 +378,10 @@ def fetch_graph_instructions(cfg: Config) -> list[Instruction]:
             "$top": "100",
         }
     )
-    result = graph_request(cfg, "GET", f"/me/mailFolders/Inbox/messages?{query}")
+    folder = graph_folder_id(cfg)
+    log(f"checking Graph mailbox {cfg.mailbox!r}")
+    folder_path = urllib.parse.quote(folder, safe="")
+    result = graph_request(cfg, "GET", f"/me/mailFolders/{folder_path}/messages?{query}")
     instructions: list[Instruction] = []
     for item in result.get("value", []):
         sender = ((item.get("from") or {}).get("emailAddress") or {}).get("address", "").lower()
@@ -926,13 +954,15 @@ def poll_once(cfg: Config, state: State) -> int:
 
 def check_config(cfg: Config) -> None:
     if cfg.auth_mode == "oauth2":
-        graph_request(cfg, "GET", "/me/mailFolders/Inbox/messages?$top=1")
+        folder = graph_folder_id(cfg)
+        folder_path = urllib.parse.quote(folder, safe="")
+        graph_request(cfg, "GET", f"/me/mailFolders/{folder_path}/messages?$top=1")
         token = get_access_token(cfg, "smtp")
         with smtplib.SMTP(cfg.smtp_host, cfg.smtp_port, timeout=30) as smtp:
             smtp.starttls(context=ssl.create_default_context())
             smtp.ehlo()
             smtp.auth("XOAUTH2", lambda *_: xoauth2_string(cfg.username, token or ""))
-        log(f"config OK; Graph + SMTP authenticated for {cfg.username}")
+        log(f"config OK; Graph folder {folder!r} + SMTP authenticated for {cfg.username}")
         return
     client = connect_imap(cfg)
     try:
