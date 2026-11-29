@@ -8,13 +8,10 @@
 
 /* Begin PBXBuildFile section */
 		0CA0CC09EF4F9ED4D3B7A7F8 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75194C2D5F129528A23BFDCD /* ContentView.swift */; };
-		481665B951FD0FF7E1705C8A /* TodayViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC336B575E4C680B9AC1E775 /* TodayViewModel.swift */; };
 		4CD346731AAEF3E4ABA89A45 /* EditorialStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF92CEF2ADFA7C8C8CFA19C0 /* EditorialStyle.swift */; };
 		645050AB8C0482F2E5DEDE32 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CD741DBD2C6901AC1F1A35F8 /* Assets.xcassets */; };
 		6EA2C21F14C975D1BE9C0BFE /* AuraTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 737550E200EEFD5727E5F3D4 /* AuraTests.swift */; };
-		73DEBE060AE614E756698A6B /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64171A6AFCBBDEAE3B6E70FA /* TodayView.swift */; };
 		A47C35C1E1A8DC45F93CA69E /* AuraApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4ECA4671886577EA8FCC94F7 /* AuraApp.swift */; };
-		BA3FD3682EE890C0780A2758 /* AuraItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1201BB29F5B022F45308BBC /* AuraItem.swift */; };
 		DA0373BF5B349615D6C36985 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CDDCAFA16F828961E33EEDD5 /* Foundation.framework */; };
 		E4C2AD21520348ECDDA4180A /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CDDCAFA16F828961E33EEDD5 /* Foundation.framework */; };
 /* End PBXBuildFile section */
@@ -31,12 +28,9 @@
 
 /* Begin PBXFileReference section */
 		4ECA4671886577EA8FCC94F7 /* AuraApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AuraApp.swift; path = Aura/App/AuraApp.swift; sourceTree = "<group>"; };
-		64171A6AFCBBDEAE3B6E70FA /* TodayView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TodayView.swift; path = Aura/Features/Today/TodayView.swift; sourceTree = "<group>"; };
 		737550E200EEFD5727E5F3D4 /* AuraTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AuraTests.swift; path = AuraTests/AuraTests.swift; sourceTree = "<group>"; };
 		75194C2D5F129528A23BFDCD /* ContentView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ContentView.swift; path = Aura/App/ContentView.swift; sourceTree = "<group>"; };
-		AC336B575E4C680B9AC1E775 /* TodayViewModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TodayViewModel.swift; path = Aura/Features/Today/TodayViewModel.swift; sourceTree = "<group>"; };
 		B41EC72EB51D621C6852FE0D /* AuraTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AuraTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		C1201BB29F5B022F45308BBC /* AuraItem.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AuraItem.swift; path = Aura/Models/AuraItem.swift; sourceTree = "<group>"; };
 		CD741DBD2C6901AC1F1A35F8 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; name = Assets.xcassets; path = Aura/Assets.xcassets; sourceTree = "<group>"; };
 		CDDCAFA16F828961E33EEDD5 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		E498EE3FAB29D8C527C5E30F /* Aura Daily Space.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Aura Daily Space.app"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -87,9 +81,6 @@
 				C39E76EDA407F32C534B63E8 /* Frameworks */,
 				D3FABB4D05F1FFB049F9D388 /* Aura */,
 				C1DCA016FE63D4150739C26C /* AuraTests */,
-				C1201BB29F5B022F45308BBC /* AuraItem.swift */,
-				AC336B575E4C680B9AC1E775 /* TodayViewModel.swift */,
-				64171A6AFCBBDEAE3B6E70FA /* TodayView.swift */,
 			);
 			sourceTree = "<group>";
 		};
@@ -229,9 +220,6 @@
 				A47C35C1E1A8DC45F93CA69E /* AuraApp.swift in Sources */,
 				0CA0CC09EF4F9ED4D3B7A7F8 /* ContentView.swift in Sources */,
 				4CD346731AAEF3E4ABA89A45 /* EditorialStyle.swift in Sources */,
-				BA3FD3682EE890C0780A2758 /* AuraItem.swift in Sources */,
-				481665B951FD0FF7E1705C8A /* TodayViewModel.swift in Sources */,
-				73DEBE060AE614E756698A6B /* TodayView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -309,7 +297,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = 63W4NX9ZR9;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Aura";
@@ -337,7 +325,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = 63W4NX9ZR9;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Aura";
@@ -428,7 +416,7 @@
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 26.11.29;
 				PRODUCT_BUNDLE_IDENTIFIER = com.samson.aura.tests;
@@ -446,7 +434,7 @@
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 26.11.29;
 				PRODUCT_BUNDLE_IDENTIFIER = com.samson.aura.tests;

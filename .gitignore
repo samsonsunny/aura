@@ -28,6 +28,4 @@ __pycache__/
 .env
 
 # Agent state
-.ralph/
 .email-agent/
-.agents/tasks/prd-*.json

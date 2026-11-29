@@ -1,32 +1,26 @@
 # Aura: Daily Space
 
-Aura: Daily Space is a personal life management app for iOS. The App Store product name is `Aura: Daily Space`; the on-device display name is `Aura`. The first workflow is Today: see what is due, capture a new item inline, and mark items complete. The repository is preconfigured for OpenSpec, Ralph, and OpenCode development workflows. The internal target, scheme, and repository name remain `Aura`; the bundle ID remains `com.samson.aura`.
+Aura: Daily Space is a personal life management app for iOS. The App Store product name is `Aura: Daily Space`; the on-device display name is `Aura`. The app currently launches to a neutral placeholder while the next workflow is being defined. The repository is configured for direct OpenCode work through `AGENTS.md` and `ai/manifest.json`. The internal target, scheme, and repository name remain `Aura`; the bundle ID remains `com.samson.aura`.
 
 ## Product
 
-- Today view lists active items due today in creation order, with completed items in a separate section.
-- Quick capture saves a trimmed, non-empty title due today when the user presses Return.
-- Items persist locally with SwiftData using `AuraSchemaV1`; CloudKit is not enabled yet.
+- The app launches to a neutral Aura placeholder with no controls or stored items.
+- No daily workflow is active yet; future capabilities will be added when explicitly requested.
+- CloudKit is not enabled yet.
 
 ## Stack
 
-- SwiftUI, SwiftData, iOS 17+
+- SwiftUI, iOS 17+
 - Xcode project: `Aura.xcodeproj` with a shared `Aura` scheme
-- No third-party dependencies
+- No third-party dependencies and no active SwiftData models
 
 ## Repository Layout
 
-- `Aura/App` — app entry point and root view
-- `Aura/Features/Today` — Today view and ViewModel
-- `Aura/Models` — SwiftData models and versioned schemas
+- `Aura/App` — app entry point and root placeholder view
 - `Aura/DesignSystem` — shared styling
 - `Aura/Views/Components` — reusable views
 - `AuraTests` — unit tests
 - `ai/manifest.json` — machine-readable index of live paths and commands
-- `openspec` — spec-driven change proposals and specs
-- `.agents/ralph` — autonomous build loop templates
-- `.agents/tasks` — PRD JSON files for Ralph
-- `.opencode/agents/aura-dev.md` — primary OpenCode development agent
 - `ci_scripts` — Xcode Cloud release hooks
 
 ## Getting Started
@@ -40,19 +34,13 @@ xcodebuild -project Aura.xcodeproj -scheme Aura -destination 'generic/platform=i
 xcodebuild test -project Aura.xcodeproj -scheme Aura -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max' CODE_SIGNING_ALLOWED=NO
 ```
 
-## Agent Workflow
+## Development
 
-`AGENTS.md` is the only agent guidance doc. `ai/manifest.json` is the source of truth for live paths and verification commands.
-
-- **OpenSpec:** use `/opsx:propose "idea"`, then `/opsx:apply <change-name>`, then `/opsx:archive <change-name>`.
-- **Ralph:** generate a PRD with `ralph prd "feature idea"` and run one story with `ralph build 1`. Use `--no-commit` for a dry run.
-- **OpenCode:** use the `aura-dev` agent for focused implementation requests; it cannot commit, push, or edit agent configuration. Ralph runs through the `aura-build` agent, which may commit locally but never pushes.
-
-Generated PRD JSON in `.agents/tasks/prd-*.json` is ignored by git because Ralph writes live status into it.
+`AGENTS.md` is the only agent guidance doc. `ai/manifest.json` is the source of truth for live paths and verification commands. Use the build and test commands in `ai/manifest.json` before finishing changes.
 
 ## Email Agent
 
-`scripts/email_agent.py` polls a mailbox, sends prefixed requests to the `email-dev` agent, verifies the Xcode build, commits, and pushes to `origin/main`. State, tokens, logs, and the virtualenv live in the gitignored `.email-agent/` directory.
+`scripts/email_agent.py` polls a mailbox, runs OpenCode on prefixed requests, verifies the Xcode build, commits, and pushes to `origin/main`. State, tokens, logs, and the virtualenv live in the gitignored `.email-agent/` directory.
 
 Required `.env` values:
 

@@ -8,11 +8,6 @@
   "commands": {
     "build": "xcodebuild -project Aura.xcodeproj -scheme Aura -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build",
     "test": "xcodebuild test -project Aura.xcodeproj -scheme Aura -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max' CODE_SIGNING_ALLOWED=NO",
-    "openspecPropose": "/opsx:propose \"feature idea\"",
-    "openspecApply": "/opsx:apply <change-name>",
-    "openspecArchive": "/opsx:archive <change-name>",
-    "ralphPrd": "ralph prd \"Aura feature idea\"",
-    "ralphBuild": "ralph build 1",
     "emailAgentAuth": "./scripts/email-agent --auth",
     "emailAgentCheck": "./scripts/email-agent --check",
     "emailAgentOnce": "./scripts/email-agent --once",
@@ -22,8 +17,6 @@
   "sourceAreas": {
     "live": [
       "Aura/App",
-      "Aura/Features",
-      "Aura/Models",
       "Aura/DesignSystem",
       "Aura/Views/Components",
       "Aura/Assets.xcassets",
@@ -33,30 +26,17 @@
   "keyFiles": {
     "appEntry": "Aura/App/AuraApp.swift",
     "rootView": "Aura/App/ContentView.swift",
-    "todayView": "Aura/Features/Today/TodayView.swift",
-    "todayViewModel": "Aura/Features/Today/TodayViewModel.swift",
-    "models": "Aura/Models/AuraItem.swift",
     "designSystem": "Aura/DesignSystem/EditorialStyle.swift",
     "tests": "AuraTests/AuraTests.swift",
     "ciWorkflow": ".github/workflows/ios.yml",
     "xcodeCloudScripts": "ci_scripts",
     "releaseDocs": "README.md#xcode-cloud-and-testflight"
   },
-  "agentConfig": {
-    "entryPoint": "AGENTS.md",
-    "openCodeAgent": ".opencode/agents/aura-dev.md",
-    "ralphAgent": ".opencode/agents/aura-build.md",
-    "openSpec": "openspec/config.yaml",
-    "ralph": ".agents/ralph",
-    "prdDirectory": ".agents/tasks"
-  },
   "doNotCommit": [
     "build/",
     "DerivedData/",
     ".derivedData/",
-    ".ralph/",
     ".env",
-    ".agents/tasks/prd-*.json",
     ".DS_Store",
     "*.xcuserdata"
   ]
