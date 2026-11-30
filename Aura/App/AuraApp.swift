@@ -6,5 +6,6 @@ struct AuraApp: App {
         WindowGroup {
             ContentView()
         }
+        .modelContainer(AppPersistence.sharedContainer)
     }
 }

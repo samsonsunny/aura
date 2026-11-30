@@ -1,23 +1,26 @@
 # Aura: Daily Space
 
-Aura: Daily Space is a personal life management app for iOS. The App Store product name is `Aura: Daily Space`; the on-device display name is `Aura`. The app currently launches to a neutral placeholder while the next workflow is being defined. The repository is configured for direct OpenCode work through `AGENTS.md` and `ai/manifest.json`. The internal target, scheme, and repository name remain `Aura`; the bundle ID remains `com.samson.aura`.
+Aura: Daily Space is a personal life management app for iOS. The App Store product name is `Aura: Daily Space`; the on-device display name is `Aura`. The app launches to Today with commitments relevant to the current day. The repository is configured for direct OpenCode work through `AGENTS.md` and `ai/manifest.json`. The internal target, scheme, and repository name remain `Aura`; the bundle ID remains `com.samson.aura`.
 
 ## Product
 
-- The app launches to a neutral Aura placeholder with no controls or stored items.
-- No daily workflow is active yet; future capabilities will be added when explicitly requested.
-- CloudKit is not enabled yet.
+- The app launches to Today, showing only active commitments relevant to the current day.
+- Commitments are first-class promises with their own creation, management, detail, and reflection flows.
+- Local reminders respect each commitment's days, time, time zone, and active or paused state.
+- Commitments are stored with SwiftData; release builds sync through a private CloudKit database, while unsigned builds use local storage.
 
 ## Stack
 
 - SwiftUI, iOS 17+
 - Xcode project: `Aura.xcodeproj` with a shared `Aura` scheme
-- No third-party dependencies and no active SwiftData models
+- No third-party dependencies; SwiftData schema V1 with versioned models
 
 ## Repository Layout
 
-- `Aura/App` — app entry point and root placeholder view
+- `Aura/App` — app entry point and root view
 - `Aura/DesignSystem` — shared styling
+- `Aura/Models` — versioned SwiftData schema and persistence
+- `Aura/Features` — Today and Commitments views, view models, and notification scheduling
 - `Aura/Views/Components` — reusable views
 - `AuraTests` — unit tests
 - `ai/manifest.json` — machine-readable index of live paths and commands
@@ -108,4 +111,4 @@ The key needs App Manager access. Never commit it or `.env` to this repository; 
 - Set your Apple development team for distribution signing.
 - Create the internal TestFlight tester group and select it in the `Aura TestFlight` post-action.
 - Replace the placeholder `AppIcon.png` with the final app icon.
-- Add CloudKit sync in a later change if cross-device data is needed.
+- Confirm the `iCloud.com.samson.aura` CloudKit container in the app target and App Store Connect before release.

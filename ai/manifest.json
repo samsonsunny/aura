@@ -18,6 +18,8 @@
     "live": [
       "Aura/App",
       "Aura/DesignSystem",
+      "Aura/Models",
+      "Aura/Features",
       "Aura/Views/Components",
       "Aura/Assets.xcassets",
       "AuraTests"
@@ -26,7 +28,12 @@
   "keyFiles": {
     "appEntry": "Aura/App/AuraApp.swift",
     "rootView": "Aura/App/ContentView.swift",
+    "appInfoPlist": "Aura/Info.plist",
+    "appEntitlements": "Aura/Aura.entitlements",
     "designSystem": "Aura/DesignSystem/EditorialStyle.swift",
+    "commitmentSchema": "Aura/Models/AuraSchemaV1.swift",
+    "commitmentsFeature": "Aura/Features/Commitments/CommitmentsView.swift",
+    "todayView": "Aura/Features/Today/TodayView.swift",
     "tests": "AuraTests/AuraTests.swift",
     "ciWorkflow": ".github/workflows/ios.yml",
     "xcodeCloudScripts": "ci_scripts",
