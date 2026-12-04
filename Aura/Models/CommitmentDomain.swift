@@ -135,6 +135,17 @@ enum CommitmentWeekdaySet {
     }
 }
 
+struct CommitmentFollowThrough: Equatable {
+    let windowInDays: Int
+    var scheduledDays = 0
+    var followedDays = 0
+    var partialDays = 0
+    var missedDays = 0
+    var streak = 0
+
+    var hasSchedule: Bool { scheduledDays > 0 }
+}
+
 func commitmentTimeString(hour: Int, minute: Int) -> String {
     var components = DateComponents()
     components.hour = hour
@@ -265,6 +276,72 @@ extension Commitment {
             return .due
         }
         return .upcoming
+    }
+
+    func followThrough(
+        reflections: [CommitmentReflection],
+        now: Date = Date(),
+        windowInDays: Int = 30,
+        calendar: Calendar = .current
+    ) -> CommitmentFollowThrough {
+        let window = max(windowInDays, 1)
+        let startOfToday = calendar.startOfDay(for: now)
+        let createdDay = calendar.startOfDay(for: createdAt)
+        let windowStart = calendar.date(byAdding: .day, value: -(window - 1), to: startOfToday) ?? startOfToday
+        let rangeStart = max(windowStart, createdDay)
+
+        var latestReflectionByDay: [Date: CommitmentReflection] = [:]
+        for reflection in reflections where reflection.commitmentID == id {
+            let day = calendar.startOfDay(for: reflection.day)
+            if let existing = latestReflectionByDay[day], existing.createdAt >= reflection.createdAt {
+                continue
+            }
+            latestReflectionByDay[day] = reflection
+        }
+
+        var summary = CommitmentFollowThrough(windowInDays: window)
+
+        var day = rangeStart
+        while day <= startOfToday {
+            if applies(on: day, calendar: calendar) {
+                summary.scheduledDays += 1
+                switch latestReflectionByDay[day]?.reflectionState {
+                case .followed:
+                    summary.followedDays += 1
+                case .partiallyFollowed:
+                    summary.partialDays += 1
+                case .didNotFollow:
+                    summary.missedDays += 1
+                case nil:
+                    break
+                }
+            }
+            guard let next = calendar.date(byAdding: .day, value: 1, to: day) else { break }
+            day = next
+        }
+
+        var cursor = startOfToday
+        if cursor > createdDay,
+           applies(on: cursor, calendar: calendar),
+           latestReflectionByDay[cursor] == nil {
+            cursor = calendar.date(byAdding: .day, value: -1, to: cursor) ?? cursor
+        }
+
+        streakLoop: while cursor >= createdDay {
+            if applies(on: cursor, calendar: calendar) {
+                guard let reflection = latestReflectionByDay[cursor] else { break }
+                switch reflection.reflectionState {
+                case .followed, .partiallyFollowed:
+                    summary.streak += 1
+                case .didNotFollow:
+                    break streakLoop
+                }
+            }
+            guard let previous = calendar.date(byAdding: .day, value: -1, to: cursor) else { break }
+            cursor = previous
+        }
+
+        return summary
     }
 }
 

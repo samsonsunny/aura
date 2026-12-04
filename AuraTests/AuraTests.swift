@@ -84,6 +84,83 @@ final class AuraTests: XCTestCase {
         XCTAssertEqual(components?.minute, 0)
     }
 
+    func testFollowThroughCountsRecentDaysAndUnreflectedToday() {
+        let calendar = calendar
+        let now = date(year: 2026, month: 1, day: 5, hour: 12, minute: 0, calendar: calendar)
+        let commitment = Commitment(
+            statement: "Read a chapter.",
+            schedule: .daily,
+            createdAt: date(year: 2026, month: 1, day: 1, calendar: calendar)
+        )
+        let reflections = [
+            reflection(commitment: commitment, day: date(year: 2026, month: 1, day: 1, calendar: calendar), state: .followed, calendar: calendar),
+            reflection(commitment: commitment, day: date(year: 2026, month: 1, day: 2, calendar: calendar), state: .followed, calendar: calendar),
+            reflection(commitment: commitment, day: date(year: 2026, month: 1, day: 3, calendar: calendar), state: .partiallyFollowed, calendar: calendar),
+            reflection(commitment: commitment, day: date(year: 2026, month: 1, day: 4, calendar: calendar), state: .followed, calendar: calendar)
+        ]
+
+        let summary = commitment.followThrough(reflections: reflections, now: now, calendar: calendar)
+
+        XCTAssertEqual(summary.scheduledDays, 5)
+        XCTAssertEqual(summary.followedDays, 3)
+        XCTAssertEqual(summary.partialDays, 1)
+        XCTAssertEqual(summary.missedDays, 0)
+        XCTAssertEqual(summary.streak, 4)
+    }
+
+    func testFollowThroughStreakBreaksOnMissedDay() {
+        let calendar = calendar
+        let now = date(year: 2026, month: 1, day: 5, hour: 12, minute: 0, calendar: calendar)
+        let commitment = Commitment(
+            statement: "Practice the piano.",
+            schedule: .daily,
+            createdAt: date(year: 2026, month: 1, day: 1, calendar: calendar)
+        )
+        let reflections = [
+            reflection(commitment: commitment, day: date(year: 2026, month: 1, day: 2, calendar: calendar), state: .followed, calendar: calendar),
+            reflection(commitment: commitment, day: date(year: 2026, month: 1, day: 3, calendar: calendar), state: .didNotFollow, calendar: calendar),
+            reflection(commitment: commitment, day: date(year: 2026, month: 1, day: 4, calendar: calendar), state: .followed, calendar: calendar)
+        ]
+
+        let summary = commitment.followThrough(reflections: reflections, now: now, calendar: calendar)
+
+        XCTAssertEqual(summary.streak, 1)
+        XCTAssertEqual(summary.missedDays, 1)
+    }
+
+    func testFollowThroughIgnoresDaysBeforeCreationAndUnscheduleDays() {
+        let calendar = calendar
+        let now = date(year: 2026, month: 1, day: 5, hour: 12, minute: 0, calendar: calendar)
+        let commitment = Commitment(
+            statement: "Clear the inbox.",
+            schedule: .weekdays,
+            weekdayMask: CommitmentWeekdaySet.weekdays,
+            createdAt: date(year: 2026, month: 1, day: 2, calendar: calendar)
+        )
+        let reflections = [
+            reflection(commitment: commitment, day: date(year: 2026, month: 1, day: 2, calendar: calendar), state: .followed, calendar: calendar)
+        ]
+
+        let summary = commitment.followThrough(reflections: reflections, now: now, calendar: calendar)
+
+        XCTAssertEqual(summary.scheduledDays, 2)
+        XCTAssertEqual(summary.followedDays, 1)
+        XCTAssertEqual(summary.streak, 1)
+    }
+
+    private func reflection(
+        commitment: Commitment,
+        day: Date,
+        state: ReflectionState,
+        calendar: Calendar
+    ) -> CommitmentReflection {
+        CommitmentReflection(
+            commitmentID: commitment.id,
+            day: calendar.startOfDay(for: day),
+            state: state
+        )
+    }
+
     private func date(
         year: Int,
         month: Int,

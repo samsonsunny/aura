@@ -26,6 +26,10 @@ struct CommitmentDetailView: View {
         reflections.first { Calendar.current.isDate($0.day, inSameDayAs: Date()) }
     }
 
+    private var followThrough: CommitmentFollowThrough {
+        commitment.followThrough(reflections: reflections)
+    }
+
     private var reminderSummary: String {
         var parts: [String] = []
         if commitment.reminderEnabled, commitment.timeSummary != nil {
@@ -84,6 +88,40 @@ struct CommitmentDetailView: View {
                     }
                 }
                 .pickerStyle(.segmented)
+            }
+
+            Section("Follow-through") {
+                if !followThrough.hasSchedule {
+                    Text("Reflections will build a picture of your follow-through here.")
+                        .font(EditorialStyle.caption)
+                        .foregroundStyle(.secondary)
+                } else {
+                    VStack(alignment: .leading, spacing: 6) {
+                        HStack(alignment: .firstTextBaseline) {
+                            Text("\(followThrough.followedDays) of \(followThrough.scheduledDays) days honoured")
+                                .font(EditorialStyle.body)
+                            Spacer()
+                            if followThrough.streak > 1 {
+                                Text("\(followThrough.streak)-day streak")
+                                    .font(EditorialStyle.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                        ProgressView(
+                            value: Double(followThrough.followedDays),
+                            total: Double(followThrough.scheduledDays)
+                        )
+                        if followThrough.partialDays > 0 {
+                            Text("\(followThrough.partialDays) partly followed")
+                                .font(EditorialStyle.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                        Text("Based on the last \(followThrough.windowInDays) days.")
+                            .font(EditorialStyle.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    .padding(.vertical, 2)
+                }
             }
 
             Section("Reflection") {

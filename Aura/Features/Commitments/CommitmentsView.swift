@@ -117,7 +117,13 @@ struct CommitmentsView: View {
         NavigationLink {
             CommitmentDetailView(commitment: commitment)
         } label: {
-            CommitmentRow(commitment: commitment, status: status(for: commitment))
+            CommitmentRow(
+                commitment: commitment,
+                status: status(for: commitment),
+                followThrough: commitment.state == .active
+                    ? commitment.followThrough(reflections: reflections)
+                    : nil
+            )
         }
         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
             if commitment.state == .active {
@@ -157,6 +163,7 @@ struct CommitmentsView: View {
 struct CommitmentRow: View {
     let commitment: Commitment
     let status: CommitmentDayStatus?
+    var followThrough: CommitmentFollowThrough? = nil
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
@@ -170,6 +177,11 @@ struct CommitmentRow: View {
                     .font(EditorialStyle.caption)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
+            }
+            if let followThrough, followThrough.streak > 1 {
+                Text("\(followThrough.streak)-day streak")
+                    .font(EditorialStyle.caption)
+                    .foregroundStyle(.secondary)
             }
         }
     }

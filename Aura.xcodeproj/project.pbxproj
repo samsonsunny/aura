@@ -385,7 +385,7 @@
 				INFOPLIST_FILE = Aura/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = 26.11.30;
+				MARKETING_VERSION = 26.12.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.samson.aura;
 				PRODUCT_MODULE_NAME = Aura;
 				PRODUCT_NAME = "Aura Daily Space";
@@ -410,7 +410,7 @@
 				INFOPLIST_FILE = Aura/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = 26.11.30;
+				MARKETING_VERSION = 26.12.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.samson.aura;
 				PRODUCT_MODULE_NAME = Aura;
 				PRODUCT_NAME = "Aura Daily Space";
@@ -494,7 +494,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 3;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 26.11.30;
+				MARKETING_VERSION = 26.12.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.samson.aura.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
@@ -512,7 +512,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 3;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 26.11.30;
+				MARKETING_VERSION = 26.12.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.samson.aura.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;

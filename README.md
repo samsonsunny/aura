@@ -6,6 +6,7 @@ Aura: Daily Space is a personal life management app for iOS. The App Store produ
 
 - The app launches to Today, showing only active commitments relevant to the current day.
 - Commitments are first-class promises with their own creation, management, detail, and reflection flows.
+- Each commitment shows recent follow-through, streaks, and scheduling-aware reflection history to make progress visible.
 - Local reminders respect each commitment's days, time, time zone, and active or paused state.
 - Commitments are stored with SwiftData; release builds sync through a private CloudKit database, while unsigned builds use local storage.
 
