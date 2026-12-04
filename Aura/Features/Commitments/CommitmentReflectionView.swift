@@ -8,6 +8,26 @@ struct CommitmentReflectionView: View {
     let commitment: Commitment
     let existing: CommitmentReflection?
 
+    private var notePrompt: String {
+        switch viewModel.state {
+        case .followed:
+            return "What helped this go well?"
+        case .partiallyFollowed:
+            return "What got in the way?"
+        case .didNotFollow:
+            return "What got in the way? (optional)"
+        }
+    }
+
+    private var noteSupport: String {
+        switch viewModel.state {
+        case .followed:
+            return "A small note can make it easier to repeat what worked."
+        case .partiallyFollowed, .didNotFollow:
+            return "This is for your awareness, not a judgement."
+        }
+    }
+
     var body: some View {
         NavigationStack {
             Form {
@@ -28,10 +48,10 @@ struct CommitmentReflectionView: View {
                 }
 
                 Section("Optional note") {
-                    TextField("What happened?", text: $viewModel.note, axis: .vertical)
+                    TextField(notePrompt, text: $viewModel.note, axis: .vertical)
                         .font(EditorialStyle.body)
                         .textInputAutocapitalization(.sentences)
-                    Text("This is for your awareness, not a judgement.")
+                    Text(noteSupport)
                         .font(EditorialStyle.caption)
                         .foregroundStyle(.secondary)
                 }

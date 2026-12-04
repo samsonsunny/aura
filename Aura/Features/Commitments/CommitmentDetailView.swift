@@ -111,8 +111,8 @@ struct CommitmentDetailView: View {
                             value: Double(followThrough.followedDays),
                             total: Double(followThrough.scheduledDays)
                         )
-                        if followThrough.partialDays > 0 {
-                            Text("\(followThrough.partialDays) partly followed")
+                        if followThrough.partialDays > 0 || followThrough.missedDays > 0 {
+                            Text(followThroughBreakdown)
                                 .font(EditorialStyle.caption)
                                 .foregroundStyle(.secondary)
                         }
@@ -204,6 +204,17 @@ struct CommitmentDetailView: View {
         } message: {
             Text(actions.errorMessage ?? "")
         }
+    }
+
+    private var followThroughBreakdown: String {
+        var parts: [String] = []
+        if followThrough.partialDays > 0 {
+            parts.append("\(followThrough.partialDays) partly followed")
+        }
+        if followThrough.missedDays > 0 {
+            parts.append("\(followThrough.missedDays) not followed")
+        }
+        return parts.joined(separator: " · ")
     }
 
     private func dateString(_ date: Date) -> String {
